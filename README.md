@@ -1,8 +1,8 @@
 # Práctica de espectroscopía de rendija con IRAF
 
-Entorno listo para usar en el navegador con **GitHub Codespaces**: IRAF 2.18 (con el paquete NOAO), PyRAF, xgterm y DS9 en un escritorio Linux. No hay que instalar nada en el portátil.
+Entorno listo para usar en el navegador con **GitHub Codespaces**: IRAF 2.18 (con el paquete NOAO), PyRAF, xgterm y DS9 en un escritorio Linux. No hay que instalar nada en el portátil: funciona igual en Windows, macOS o Linux, porque todo corre en un servidor de GitHub y se usa desde el navegador (Chrome, Edge, Firefox o Safari). Solo hace falta conexión a internet y una cuenta gratuita de GitHub.
 
-Manuel A. Pérez Torres · Pablo Rodríguez Gil — IAC/ULL
+Pablo Rodríguez Gil · Manuel A. Pérez Torres — IAC/ULL
 
 ---
 
