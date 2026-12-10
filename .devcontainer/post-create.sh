@@ -13,7 +13,7 @@ fi
 
 AJUSTES='# --- PRACTICA-ESPECTROSCOPIA: ajustes de la practica ---
 set imtype = "fits"
-set stdimage = "imt2048"
+set stdimage = "imt4096"
 noao
 imred
 ccdred
