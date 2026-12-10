@@ -1,0 +1,83 @@
+<GTC50-20B_0084> Quality Control
+=================================
+
+Summary
+-------
+observing conditions:    Ok
+instrument setup:        Ok 
+coordinates:             Ok
+image quality:           Ok
+calibrations:            Ok 
+                         
+
+Notes:                 Target at pixel 250 994 in CCD2. OB COMPLETED.
+
+GRANTECAN would appreciate your feedback on the observations and on the observing process.
+For this, a feedback form is available at http://www.gtc.iac.es/science/feedback/feedback.php 
+
+
+Requirements
+------------
+
+req. seeing  actual seeing      req. cloud    actual cloud    req. moon  actual moon 
+        Any          1.8               Any   Spectroscopic          Any         Dark 
+
+
+-----
+
+Requested
+---------
+
+OB                       insMODE              RA                   DEC                  SlitW        PA           Templ        GRISM                ORDERSEP             EXPTIME              BINNING              NEXP                 READOUT              REPEATER             OFFSET              
+                                                                                                                                                                                                                                                                                                      
+GTC50-20B_0084           osiris_LSS           06:13:45.03          00:14:07.5           1.2          999          1            R300B                -                    300                  2X2                  3                    Fast                 1                    -                   
+
+
+
+<GTC50-20B_0084> 
+-------------------
+
+    IMAGE                                                           GTCPROGID                  GTCOBID     OBJECT                      RA              DEC        EXPTIME  AIRMASS  HBIN VBIN FILTERW1 FILTERW2 FILTERW3   IPA      ROTANG GRISMW  Z_ekw6 Z_ekw7 OS-FILTER    SLITW TIME-START   OUTMODE              GAIN    RSPEED    INSMODE  			TFWAVEL TFBANDW  MASKNAME                   
+0002761726-20201115-OSIRIS-OsirisLongSlitSpectroscopy.fits            GTC50-20B                    0084  ASASSN-15cc                  06:13:46.506    00:17:55.011       7.00   1.138  true  true     OPEN  Sloan_r     OPEN   67.445   -55.45    OPEN     NULL     NULL  NULL       1.23 03:56:15.980 TWOCCDS_A             0.95   200 OsirisLongSlitSpectroscopy        0.00     0.00 NOMASK
+0002761727-20201115-OSIRIS-OsirisLongSlitSpectroscopy.fits            GTC50-20B                    0084  ASASSN-15cc                  06:13:46.505    00:17:55.408       7.00   1.139  true  true     OPEN  Sloan_r     OPEN   67.445   -56.80    OPEN     NULL     NULL  NULL       1.23 03:56:15.980 TWOCCDS_A             0.95   200 OsirisLongSlitSpectroscopy        0.00     0.00 LongSlits1.23Arcsec      
+0002761728-20201115-OSIRIS-OsirisLongSlitSpectroscopy.fits            GTC50-20B                    0084  ASASSN-15cc                  06:13:46.502    00:17:55.012     300.00   1.139  true  true     OPEN     OPEN     OPEN   67.445   -57.38   R300B     NULL     NULL  NULL       1.23 03:57:29.081 TWOCCDS_A             0.95   200 OsirisLongSlitSpectroscopy        0.00     0.00 LongSlits1.23Arcsec      
+0002761729-20201115-OSIRIS-OsirisLongSlitSpectroscopy.fits            GTC50-20B                    0084  ASASSN-15cc                  06:13:46.485    00:17:55.119     300.00   1.141  true  true     OPEN     OPEN     OPEN   67.445   -60.00   R300B     NULL     NULL  NULL       1.23 04:02:52.709 TWOCCDS_A             0.95   200 OsirisLongSlitSpectroscopy        0.00     0.00 LongSlits1.23Arcsec      
+0002761730-20201115-OSIRIS-OsirisLongSlitSpectroscopy.fits            GTC50-20B                    0084  ASASSN-15cc                  06:13:46.476    00:17:55.246     300.00   1.144  true  true     OPEN     OPEN     OPEN   67.445   -62.63   R300B     NULL     NULL  NULL       1.23 04:08:16.276 TWOCCDS_A             0.95   200 OsirisLongSlitSpectroscopy        0.00     0.00 LongSlits1.23Arcsec      
+
+Flat
+----
+0002761706-20201115-OSIRIS-OsirisSpectralFlat.fits                        CALIB                   CALIB  SpectralFlat                 02:07:49.119    48:24:55.076       3.20   1.127  true  true     OPEN     OPEN     OPEN  186.986   -57.14   R300B     NULL     NULL  NULL       1.23 01:18:20.276 TWOCCDS_A             0.95   200 OsirisSpectralFlat                0.00     0.00 LongSlits1.23Arcsec      
+0002761707-20201115-OSIRIS-OsirisSpectralFlat.fits                        CALIB                   CALIB  SpectralFlat                 02:08:16.139    48:24:55.543       3.20   1.127  true  true     OPEN     OPEN     OPEN  186.986   -57.14   R300B     NULL     NULL  NULL       1.23 01:18:47.159 TWOCCDS_A             0.95   200 OsirisSpectralFlat                0.00     0.00 LongSlits1.23Arcsec      
+0002761708-20201115-OSIRIS-OsirisSpectralFlat.fits                        CALIB                   CALIB  SpectralFlat                 02:08:42.157    48:24:55.996       3.20   1.127  true  true     OPEN     OPEN     OPEN  186.986   -57.14   R300B     NULL     NULL  NULL       1.23 01:19:13.760 TWOCCDS_A             0.95   200 OsirisSpectralFlat                0.00     0.00 LongSlits1.23Arcsec      
+0002761709-20201115-OSIRIS-OsirisSpectralFlat.fits                        CALIB                   CALIB  SpectralFlat                 02:09:09.177    48:24:56.470       3.20   1.127  true  true     OPEN     OPEN     OPEN  186.986   -57.14   R300B     NULL     NULL  NULL       1.23 01:19:40.362 TWOCCDS_A             0.95   200 OsirisSpectralFlat                0.00     0.00 LongSlits1.23Arcsec      
+0002761710-20201115-OSIRIS-OsirisSpectralFlat.fits                        CALIB                   CALIB  SpectralFlat                 02:09:35.196    48:24:56.923       3.20   1.127  true  true     OPEN     OPEN     OPEN  186.986   -57.14   R300B     NULL     NULL  NULL       1.23 01:20:06.962 TWOCCDS_A             0.95   200 OsirisSpectralFlat                0.00     0.00 LongSlits1.23Arcsec      
+
+Bias
+----
+0002761778-20201115-OSIRIS-OsirisBias.fits                                CALIB                   CALIB  BIAS                         08:46:10.181    12:52:14.260       0.00   1.047  true  true     OPEN  Sloan_u     OPEN  160.540    32.09    OPEN     NULL     NULL  NULL         0.         NULL TWOCCDS_A             0.95   200 OsirisBias                        0.00     0.00 NOMASK                   
+0002761779-20201115-OSIRIS-OsirisBias.fits                                CALIB                   CALIB  BIAS                         08:46:33.252    12:52:14.782       0.00   1.047  true  true     OPEN  Sloan_u     OPEN  160.540    32.80    OPEN     NULL     NULL  NULL         0.         NULL TWOCCDS_A             0.95   200 OsirisBias                        0.00     0.00 NOMASK                   
+0002761780-20201115-OSIRIS-OsirisBias.fits                                CALIB                   CALIB  BIAS                         08:46:56.322    12:52:15.298       0.00   1.047  true  true     OPEN  Sloan_u     OPEN  160.540    57.80    OPEN     NULL     NULL  NULL         0.         NULL TWOCCDS_A             0.95   200 OsirisBias                        0.00     0.00 NOMASK                   
+0002761781-20201115-OSIRIS-OsirisBias.fits                                CALIB                   CALIB  BIAS                         08:47:19.393    12:52:15.817       0.00   1.047  true  true     OPEN  Sloan_u     OPEN  160.540    59.99    OPEN     NULL     NULL  NULL         0.         NULL TWOCCDS_A             0.95   200 OsirisBias                        0.00     0.00 NOMASK                   
+0002761782-20201115-OSIRIS-OsirisBias.fits                                CALIB                   CALIB  BIAS                         08:47:42.463    12:52:16.336       0.00   1.047  true  true     OPEN  Sloan_u     OPEN  160.540    59.99    OPEN     NULL     NULL  NULL         0.         NULL TWOCCDS_A             0.95   200 OsirisBias                        0.00     0.00 NOMASK                   
+0002761783-20201115-OSIRIS-OsirisBias.fits                                CALIB                   CALIB  BIAS                         08:48:05.534    12:52:16.854       0.00   1.047  true  true     OPEN  Sloan_u     OPEN  160.540    59.99    OPEN     NULL     NULL  NULL         0.         NULL TWOCCDS_A             0.95   200 OsirisBias                        0.00     0.00 NOMASK                   
+0002761784-20201115-OSIRIS-OsirisBias.fits                                CALIB                   CALIB  BIAS                         08:48:28.605    12:52:17.370       0.00   1.047  true  true     OPEN  Sloan_u     OPEN  160.540    59.99    OPEN     NULL     NULL  NULL         0.         NULL TWOCCDS_A             0.95   200 OsirisBias                        0.00     0.00 NOMASK                   
+0002761785-20201115-OSIRIS-OsirisBias.fits                                CALIB                   CALIB  BIAS                         08:48:51.675    12:52:17.869       0.00   1.047  true  true     OPEN  Sloan_u     OPEN  160.540    59.99    OPEN     NULL     NULL  NULL         0.         NULL TWOCCDS_A             0.95   200 OsirisBias                        0.00     0.00 NOMASK                   
+0002761786-20201115-OSIRIS-OsirisBias.fits                                CALIB                   CALIB  BIAS                         08:49:14.745    12:52:18.383       0.00   1.047  true  true     OPEN  Sloan_u     OPEN  160.540    59.99    OPEN     NULL     NULL  NULL         0.         NULL TWOCCDS_A             0.95   200 OsirisBias                        0.00     0.00 NOMASK                   
+0002761787-20201115-OSIRIS-OsirisBias.fits                                CALIB                   CALIB  BIAS                         08:49:37.816    12:52:18.895       0.00   1.047  true  true     OPEN  Sloan_u     OPEN  160.540    59.99    OPEN     NULL     NULL  NULL         0.         NULL TWOCCDS_A             0.95   200 OsirisBias                        0.00     0.00 NOMASK                   
+0002761788-20201115-OSIRIS-OsirisBias.fits                                CALIB                   CALIB  BIAS                         08:50:00.886    12:52:19.407       0.00   1.047  true  true     OPEN  Sloan_u     OPEN  160.540    59.99    OPEN     NULL     NULL  NULL         0.         NULL TWOCCDS_A             0.95   200 OsirisBias                        0.00     0.00 NOMASK                   
+
+Arcs
+----
+0002761703-20201115-OSIRIS-OsirisCalibrationLamp.fits                     CALIB                   CALIB  ArcLamp_HgAr                 02:05:25.016    48:24:52.605       3.12   1.127  true  true     OPEN     OPEN     OPEN  186.986   -57.14   R300B     NULL     NULL  NULL       1.23 01:15:56.293 TWOCCDS_A             0.95   200 OsirisCalibrationLamp             0.00     0.00 LongSlits1.23Arcsec      
+0002761704-20201115-OSIRIS-OsirisCalibrationLamp.fits                     CALIB                   CALIB  ArcLamp_Ne                   02:06:12.048    48:24:53.414       1.92   1.127  true  true     OPEN     OPEN     OPEN  186.986   -57.14   R300B     NULL     NULL  NULL       1.23 01:16:43.110 TWOCCDS_A             0.95   200 OsirisCalibrationLamp             0.00     0.00 LongSlits1.23Arcsec      
+0002761705-20201115-OSIRIS-OsirisCalibrationLamp.fits                     CALIB                   CALIB  ArcLamp_Xe                   02:06:57.081    48:24:54.186       7.80   1.127  true  true     OPEN     OPEN     OPEN  186.986   -57.14   R300B     NULL     NULL  NULL       1.23 01:17:28.760 TWOCCDS_A             0.95   200 OsirisCalibrationLamp             0.00     0.00 LongSlits1.23Arcsec      
+
+Spectrophotometric standard
+----------------------------
+0002761581-20201115-OSIRIS-OsirisLongSlitSpectroscopy.fits                CALIB                   CALIB  SPSTD_Feige110               23:20:04.452    -05:13:10.729      0.50   1.258  true  true     OPEN  Sloan_r     OPEN  216.118   112.94    OPEN     NULL     NULL  NULL         0. 19:45:13.218 TWOCCDS_A             0.95   200 OsirisLongSlitSpectroscopy        0.00     0.00 NOMASK                   
+0002761582-20201115-OSIRIS-OsirisLongSlitSpectroscopy.fits                CALIB                   CALIB  SPSTD_Feige110               23:20:04.446    -05:13:10.773      0.50   1.255  true  true     OPEN  Sloan_r     OPEN  216.118   112.58    OPEN     NULL     NULL  NULL       2.52 19:46:50.484 TWOCCDS_A             0.95   200 OsirisLongSlitSpectroscopy        0.00     0.00 LongSlits2.52Arcsec      
+0002761583-20201115-OSIRIS-OsirisLongSlitSpectroscopy.fits                CALIB                   CALIB  SPSTD_Feige110               23:20:04.441    -05:13:10.795     12.00   1.252  true  true     OPEN     OPEN     OPEN  216.118   112.18   R300B     NULL     NULL  NULL       2.52 19:48:36.487 TWOCCDS_A             0.95   200 OsirisLongSlitSpectroscopy        0.00     0.00 LongSlits2.52Arcsec      
+
+
+
+...

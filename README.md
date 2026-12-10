@@ -34,7 +34,6 @@ Manuel A. Pérez Torres · Pablo Rodríguez Gil — IAC/ULL
 | Carpeta | Contenido |
 |---|---|
 | `datos/visible/` | Datos de OSIRIS+ (GTC) para la parte visible |
-| `datos/infrarrojo/` | Datos para la parte JHK (pares A–B, estrella telúrica) |
 | `resultados/` | Guarda aquí tus espectros reducidos |
 
 Para descargar un resultado a tu ordenador: en el editor, clic derecho sobre el fichero → **Download**.
@@ -52,7 +51,7 @@ Para descargar un resultado a tu ordenador: en el editor, clic derecho sobre el 
 
 1. Crea un repositorio nuevo en GitHub (público o privado) y sube el contenido de esta carpeta.
 2. En **Settings → General**, marca **Template repository** si quieres que cada alumno pueda crear su propia copia; si no, basta con que abran un Codespace sobre el repositorio (lo hacen desde su cuenta y con su cuota).
-3. Copia los datos en `datos/visible/` y `datos/infrarrojo/`. GitHub no admite ficheros de más de 100 MB; para FITS grandes activa Git LFS (ver `.gitattributes`) o comprímelos.
+3. Copia los datos en `datos/visible/`. GitHub no admite ficheros de más de 100 MB; para FITS grandes activa Git LFS (ver `.gitattributes`) o comprímelos.
 4. **Comprueba el entorno antes de la clase:** pestaña **Actions → Comprobar entorno → Run workflow**. Construye exactamente el mismo contenedor que verán los alumnos y ejecuta `scripts/comprobar.sh`. Debe acabar en verde.
 5. Abre tú mismo un Codespace y prueba una tarea interactiva (`identify` sobre un arco, `apall` en modo interactivo) con DS9 abierto.
 
