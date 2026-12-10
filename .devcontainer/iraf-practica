@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Abre DS9 y una ventana xgterm con IRAF en la carpeta de la práctica.
+# Uso (en el escritorio del navegador): iraf-practica
+export DISPLAY="${DISPLAY:-:1}"
+REPO="${REPO:-/workspaces/$(ls /workspaces | head -n1)}"
+cd "$REPO" || cd ~
+
+if ! pgrep -x ds9 >/dev/null 2>&1; then
+    ds9 >/dev/null 2>&1 &
+    sleep 2
+fi
+
+# irafcl es el nombre del arranque en IRAF 2.18; cl en versiones anteriores.
+CL=$(command -v irafcl || command -v cl)
+xgterm -geometry 100x40 -sb -title "IRAF" -e "$CL" &

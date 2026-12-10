@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Como iraf-practica, pero con PyRAF en lugar del CL de IRAF.
+export DISPLAY="${DISPLAY:-:1}"
+REPO="${REPO:-/workspaces/$(ls /workspaces | head -n1)}"
+cd "$REPO" || cd ~
+
+if ! pgrep -x ds9 >/dev/null 2>&1; then
+    ds9 >/dev/null 2>&1 &
+    sleep 2
+fi
+
+xgterm -geometry 100x40 -sb -title "PyRAF" -e pyraf &

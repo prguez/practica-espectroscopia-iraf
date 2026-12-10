@@ -1,0 +1,6 @@
+# Si los FITS superan ~50 MB, activa Git LFS (git lfs install) y descomenta:
+# *.fits filter=lfs diff=lfs merge=lfs -text
+# *.fit  filter=lfs diff=lfs merge=lfs -text
+*.sh text eol=lf
+.devcontainer/iraf-practica text eol=lf
+.devcontainer/pyraf-practica text eol=lf

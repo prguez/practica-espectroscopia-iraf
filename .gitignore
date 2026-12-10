@@ -1,0 +1,9 @@
+# Ficheros de trabajo de IRAF que no hay que subir
+uparm/
+pyraf/
+*.log
+database/
+login.cl
+resultados/*
+!resultados/.gitkeep
+.DS_Store

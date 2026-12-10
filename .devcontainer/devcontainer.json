@@ -1,0 +1,35 @@
+{
+  "name": "Práctica de espectroscopía con IRAF",
+  "build": { "dockerfile": "Dockerfile" },
+
+  // 2 núcleos bastan y gastan la mitad de cuota que 4.
+  "hostRequirements": { "cpus": 2, "memory": "8gb" },
+
+  // Escritorio Linux accesible desde el navegador (noVNC) para xgterm, DS9
+  // y las tareas interactivas (identify, apall, splot...).
+  "features": {
+    "ghcr.io/devcontainers/features/desktop-lite:1": {
+      "password": "noPassword",
+      "webPort": "6080",
+      "vncPort": "5901"
+    }
+  },
+
+  "forwardPorts": [6080],
+  "portsAttributes": {
+    "6080": { "label": "Escritorio (IRAF)", "onAutoForward": "openBrowser" },
+    "5901": { "label": "VNC", "onAutoForward": "silent" }
+  },
+
+  "postCreateCommand": "bash .devcontainer/post-create.sh",
+  "postAttachCommand": "cat .devcontainer/bienvenida.txt",
+
+  "customizations": {
+    "codespaces": { "openFiles": ["README.md"] },
+    "vscode": {
+      "settings": { "terminal.integrated.defaultProfile.linux": "bash" }
+    }
+  },
+
+  "remoteUser": "vscode"
+}

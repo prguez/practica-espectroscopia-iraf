@@ -1,0 +1,13 @@
+
+  ============================================================
+   Práctica de espectroscopía de rendija con IRAF
+  ============================================================
+   1. Pestaña PORTS (abajo) → puerto 6080 "Escritorio (IRAF)"
+      → icono del globo (abrir en el navegador).
+   2. En la página que se abre, pulsa "Connect".
+   3. En el escritorio: clic derecho → Terminal, y escribe:
+          iraf-practica      (IRAF + DS9)
+          pyraf-practica     (PyRAF + DS9)
+   Datos en datos/, guarda lo tuyo en resultados/.
+   Al terminar: detén el Codespace para no gastar horas.
+  ============================================================

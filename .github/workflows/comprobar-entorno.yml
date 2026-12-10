@@ -1,0 +1,22 @@
+# Construye el mismo contenedor que usará Codespaces y ejecuta
+# scripts/comprobar.sh. Sirve para saber, antes de la clase, que todo instala bien.
+# Se lanza a mano desde la pestaña Actions ("Run workflow") o al cambiar .devcontainer/.
+name: Comprobar entorno
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".devcontainer/**"
+      - "scripts/comprobar.sh"
+
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Construir el devcontainer y comprobar
+        uses: devcontainers/ci@v0.3
+        with:
+          push: never
+          runCmd: bash scripts/comprobar.sh
