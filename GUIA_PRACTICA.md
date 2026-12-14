@@ -60,10 +60,9 @@ Por eso, en DS9 el espectro del objeto se ve como una **línea vertical**, y las
 
 ### 0.5. Prepara IRAF y tu carpeta de trabajo
 
-Lanza IRAF desde el escritorio (clic derecho → Terminal) con `iraf-practica`. En la ventana de IRAF, crea una carpeta de trabajo y entra en ella. **Todo lo que generes irá ahí**; los datos originales, en `datos/`, no se tocan nunca:
+Lanza IRAF desde el escritorio (clic derecho → Terminal) con `iraf-practica`. En la ventana de IRAF, entra en la carpeta de trabajo (`trabajo/`, ya creada en tu Codespace). **Todo lo que generes irá ahí**; los datos originales, en `datos/`, no se tocan nunca:
 
 ```
-!mkdir -p /workspaces/practica-espectroscopia-iraf/trabajo
 cd /workspaces/practica-espectroscopia-iraf/trabajo
 copy ../lineas_osiris_r300b.dat .
 ```
@@ -84,7 +83,7 @@ set raw = "/workspaces/practica-espectroscopia-iraf/datos/visible/GTC50-20B/OB00
 
 Si tus datos están en otra carpeta, cambia la ruta (debe terminar en `/`).
 
-> **Si cierras IRAF** y lo vuelves a abrir, repite este apartado (salvo `mkdir` y `copy`): IRAF no recuerda la carpeta ni estas opciones entre sesiones.
+> **Si cierras IRAF** y lo vuelves a abrir, repite este apartado (salvo `copy`, que solo hace falta la primera vez): IRAF no recuerda la carpeta ni estas opciones entre sesiones.
 
 ---
 
