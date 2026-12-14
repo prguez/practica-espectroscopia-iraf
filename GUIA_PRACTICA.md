@@ -300,7 +300,13 @@ imstat nFlat fields="image,mean,stddev,min,max"
 display nFlat 1
 ```
 
-**Qué deberías ver.** Media ~1.00 y dispersión ~1.3 %. En DS9, una imagen gris, casi uniforme, con algo de estructura fina. Si ves todavía el espectro de la lámpara (más brillante en el centro), el orden era demasiado bajo.
+**Qué deberías ver.** Media ~1.00, pero una dispersión grande (~13 %) y unos pocos píxeles con valores cercanos a 0 (píxeles malos). Esa dispersión **no es ruido**: `response` solo corrige a lo largo de la dispersión, así que en `nFlat` queda la **iluminación de la lámpara a lo largo de la rendija**, que baja de ~1.13 a la izquierda a ~0.86 a la derecha. La variación de píxel a píxel se ve en una caja pequeña:
+
+```
+imstat nFlat[200:220,400:600] fields="image,mean,stddev"
+```
+
+Aquí la dispersión es de ~1.2 %: esa es la diferencia de sensibilidad entre píxeles que queremos corregir. En DS9, `nFlat` se ve como un degradado suave de izquierda a derecha con estructura fina encima. Si ves todavía el espectro de la lámpara (bandas más brillantes hacia el centro de la imagen), el orden era demasiado bajo.
 
 Ahora divide el objeto y la estándar por el flat normalizado:
 
@@ -373,7 +379,7 @@ apall obj_comb output="obj_ex" format="multispec" line=500 nsum=50 \
 
 ### 10.1. El editor de aperturas
 
-Verás el **perfil espacial**: la suma de 50 filas alrededor de la fila 500 (≈ 6100 Å), frente a la columna. Hay dos picos: el de la izquierda (x ≈ 224) es el nuestro; el de la derecha (x ≈ 264), la vecina.
+Verás el **perfil espacial**: la suma de 50 filas alrededor de la fila 500 (≈ 6000 Å), frente a la columna. Hay dos picos: el de la izquierda (x ≈ 224) es el nuestro; el de la derecha (x ≈ 264), la vecina.
 
 1. Pon el cursor sobre el pico de x ≈ 224 y pulsa **`n`**: aparece una apertura (un trazo horizontal con un número encima), de −10 a +10 px.
 2. Si quieres ver mejor, pulsa `w` y luego `e` en dos esquinas alrededor del pico (zoom); `w` y `a` lo deshacen.
@@ -510,7 +516,7 @@ splot obj_w
 **Qué y por qué.** Pasamos de «cuentas» a unidades físicas (erg s⁻¹ cm⁻² Å⁻¹). Comparamos la estándar observada con su flujo conocido: el cociente es la **sensibilidad** del instrumento en cada λ, que luego aplicamos al objeto. También se corrige la **extinción atmosférica**, que depende de la masa de aire.
 
 **Dos avisos sobre estos datos:**
-- Se observaron **sin filtro de bloqueo de órdenes**. Por encima de ~7000 Å, la luz azul del segundo orden se suma a la del primero (2 × 3600 Å = 7200 Å). En una estrella muy caliente como Feige 110 esto es importante: **la calibración solo es fiable hasta ~7000 Å**.
+- Se observaron **sin filtro de bloqueo de órdenes**. La atmósfera deja pasar luz desde ~3200 Å, así que el segundo orden empieza a sumarse al primero hacia 6400 Å (2 × 3200 Å) y pesa cada vez más hacia el rojo. En una estrella muy caliente como Feige 110, con mucha luz azul, esto es importante: **la calibración solo es fiable por debajo de ~7000 Å**.
 - IRAF no trae la curva de extinción del Roque de los Muchachos. Usamos la de Kitt Peak: como las masas de aire de la estándar (1.25) y del objeto (1.14) son parecidas, el error es pequeño.
 
 Comprueba que IRAF tiene los datos de Feige 110:
