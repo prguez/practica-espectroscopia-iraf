@@ -1,43 +1,26 @@
 #!/usr/bin/env bash
-# Se ejecuta una vez, al crear el Codespace: prepara login.cl en la carpeta
-# de trabajo con los ajustes de la práctica.
+# Se ejecuta una vez, al crear el Codespace.
+# No crea login.cl: cada alumno lo hace con mkiraf como parte de la práctica.
+# Solo deja una red de seguridad en ~/.iraf/loginuser.cl, que se usa si se
+# arranca IRAF sin haber hecho mkiraf (login.cl por defecto de ~/.iraf).
 set -uo pipefail
 
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
-cd "$REPO"
 
-if [ ! -f login.cl ] && command -v mkiraf >/dev/null 2>&1; then
-    # mkiraf pregunta el tipo de terminal: respondemos xgterm.
-    printf 'xgterm\n' | mkiraf >/dev/null 2>&1 || true
-fi
-
-AJUSTES='# --- PRACTICA-ESPECTROSCOPIA: ajustes de la practica ---
+mkdir -p "$HOME/.iraf"
+cat > "$HOME/.iraf/loginuser.cl" <<'CL'
+# Ajustes por defecto (solo si no hay login.cl propio en la carpeta de trabajo)
 set imtype = "fits"
 set stdimage = "imt4096"
-noao
-imred
-ccdred
-specred
-onedspec
-twodspec
-longslit
-apextract
-# --- fin de ajustes ---'
+keep
+CL
 
-if [ -f login.cl ]; then
-    if ! grep -q "PRACTICA-ESPECTROSCOPIA" login.cl; then
-        # Insertar los ajustes justo antes de la línea 'keep' (o al final).
-        awk -v a="$AJUSTES" '
-            /^keep/ && !hecho { print a; hecho=1 }
-            { print }
-            END { if (!hecho) print a }
-        ' login.cl > login.cl.tmp && mv login.cl.tmp login.cl
-    fi
-    echo "login.cl preparado en $REPO"
-else
-    echo "AVISO: no se creó login.cl. IRAF 2.18 arranca igualmente;"
-    echo "       carga los paquetes a mano: noao, imred, specred, twodspec, longslit."
-fi
+# Por si quedó de una versión anterior del entorno.
+rm -f "$REPO/loginuser.cl"
 
-mkdir -p resultados
-echo "Entorno listo."
+# Datos originales en solo lectura: ninguna tarea de IRAF puede sobrescribirlos.
+# (Solo los ficheros; las carpetas siguen escribibles para que git pull funcione.)
+find "$REPO/datos" -type f -exec chmod a-w {} + 2>/dev/null || true
+
+mkdir -p "$REPO/trabajo" "$REPO/resultados"
+echo "Entorno listo. Trabaja en la carpeta trabajo/; los datos originales son de solo lectura."

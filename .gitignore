@@ -6,4 +6,6 @@ database/
 login.cl
 resultados/*
 !resultados/.gitkeep
+loginuser.cl
+trabajo/
 .DS_Store
