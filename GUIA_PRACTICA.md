@@ -511,6 +511,106 @@ splot obj_w
 
 ---
 
+## 13-B. Opcional: calibración 2D con `fitcoords` y `transform`
+
+**Qué y por qué.** Las líneas del arco no son rectas: la imagen de la rendija sale **curvada** sobre el detector. Mídelo tú mismo:
+
+```
+implot arc_HgAr
+```
+
+Escribe `:c 20 30` y busca el pico de Hg 5461 Å (fila ~399); anota su fila exacta poniendo el cursor encima. Repite con `:c 900 910`. La línea está ~3.5 filas más abajo en el borde derecho de la rendija que en el izquierdo. Sal con `q`.
+
+En el paso 13 esto no importaba: el arco se extrajo con la misma apertura que el objeto, y en esa zona (columnas ~180–250) la línea solo se desplaza 0.1 px. Pero si quisieras extraer objetos repartidos por toda la rendija, un objeto extenso, o medir el cielo lejos del objeto, tendrías que corregir la curvatura. La vía 2D lo hace así:
+
+1. Se identifican las líneas en una columna del arco 2D (`identify`).
+2. Se siguen a lo largo de toda la rendija (`reidentify`).
+3. Se ajusta una superficie λ(x, y) a todas esas posiciones (`fitcoords`).
+4. Se remuestrean las imágenes a una rejilla en la que λ es constante a lo largo de cada fila (`transform`). Las líneas quedan rectas y horizontales, y la imagen ya está calibrada en λ.
+
+> Haz esta sección **después** del paso 13 completo. Los resultados se llaman `obj_w2` y `std_w2`, así que no se mezclan con los del paso 13.
+
+### 13-B.1. Identificar las líneas en una columna del arco 2D
+
+```
+identify arc_all section="column 224" nsum=10 coordlist="lineas_osiris_r300b.dat" \
+   function="chebyshev" order=5 fwidth=4.3 cradius=5. threshold=0. minsep=2. \
+   match=10. niterate=3 low_reject=3. high_reject=3. units="Angstroms"
+```
+
+Es lo mismo que en el paso 13, pero sobre la imagen 2D, promediando 10 columnas alrededor de la del objeto. Haz exactamente lo mismo: marca con `m` las 4 líneas (filas 182, 399, 698 y 1031), `f` con `:order 2`, `q`, `l`, `f` con `:order 5`, `q` y `q`. Responde `yes` a guardar.
+
+### 13-B.2. Seguir las líneas a lo largo de la rendija
+
+```
+reidentify arc_all arc_all section="column 224" step=10 nsum=10 trace+ \
+   shift=0. search=0. nlost=5 cradius=5. threshold=0. override+ refit+ \
+   addfeatures- coordlist="lineas_osiris_r300b.dat" interactive- verbose+
+```
+
+`reidentify` parte de la columna 224 y repite la identificación cada 10 columnas hacia los dos lados. Con `trace+`, cada columna usa como punto de partida las posiciones de la anterior, así que sigue la curva aunque se desplace varias filas.
+
+**Qué deberías ver.** Una línea de texto por columna, con el número de líneas encontradas (unas 30) y el rms del ajuste (~0.4 Å). Si en los bordes de la rendija el número de líneas baja mucho, no pasa nada: `nlost=5` deja continuar hasta perder 5 líneas.
+
+### 13-B.3. Ajustar la superficie λ(x, y)
+
+```
+fitcoords arc_all fitname="arc_all" interactive+ combine- \
+   function="chebyshev" xorder=2 yorder=5
+```
+
+`xorder` es el orden a lo largo de la rendija (columnas) y `yorder`, a lo largo de la dispersión (filas). **Empezamos a propósito con `xorder=2`**, una recta a lo largo de la rendija:
+
+1. Se abre una gráfica de residuos. Con `x` y `y` eliges qué se dibuja en cada eje: la tarea te pide una letra (`x` columna, `y` fila, `z` λ, `r` residuo). Pon la **columna en el eje x y el residuo en el eje y**.
+2. Con `xorder=2` verás que los residuos forman un arco: la recta no sigue la curvatura de la rendija.
+3. Escribe `:xorder 3` y pulsa `f`: los residuos quedan planos, con un rms parecido al de `identify` (~0.4 Å).
+4. `d` borra un punto malo (te pregunta si es un punto, una línea o una columna); `u` lo recupera.
+5. Pulsa `q` y responde `yes` a guardar el ajuste.
+
+> **Para pensar:** ¿por qué `xorder=3` y no `xorder=2`? Piensa en la forma de la curva que mediste con `implot`.
+> <details><summary>Respuesta</summary>Porque la línea se curva como una parábola a lo largo de la rendija. En IRAF, order = 3 quiere decir un polinomio de grado 2: el mínimo que puede seguir una parábola. Con order = 2 (grado 1, una recta) queda un residuo sistemático en forma de arco.</details>
+
+### 13-B.4. Rectificar las imágenes
+
+`transform` remuestrea cada imagen a una rejilla común en λ (la misma que en el paso 13): de 3600 a 9900 Å, cada 5.12 Å. Este remuestreo **sustituye** a `dispcor`: también aquí se remuestrea una sola vez.
+
+```
+transform arc_all,obj_comb,std1 arc_t,obj_t,std_t fitnames="arc_all" \
+   interptype="spline3" flux+ y1=3600. y2=9900. dy=5.12
+display arc_t 1
+```
+
+**Qué deberías ver.** En DS9, las líneas de `arc_t` son **rectas y horizontales** de un borde a otro de la rendija. Compáralas con `arc_all` (`display arc_all 2`, en otro *frame*): ahí están ligeramente curvadas.
+
+### 13-B.5. Extraer de las imágenes rectificadas
+
+El objeto sigue en la columna 224 (`transform` no cambia el eje x) y los parámetros de `apall` son los mismos que en los pasos 10 y 11. La diferencia es que las imágenes ya están en longitud de onda, así que el espectro extraído no necesita `refspec` ni `dispcor`.
+
+```
+apall obj_t output="obj_w2" format="multispec" line=500 nsum=50 \
+   interactive+ find- recenter+ resize- edit+ trace+ fittrace+ extract+ extras+ \
+   lower=-10 upper=10 b_function="chebyshev" b_order=1 \
+   b_sample="-40:-15,15:26" b_naverage=-3 b_niterate=3 b_low=3. b_high=3. \
+   t_nsum=20 t_step=10 t_function="legendre" t_order=3 t_niterate=2 \
+   background="fit" weights="variance" pfit="fit1d" clean+ \
+   readnoise=4.98 gain=0.95 lsigma=4. usigma=4.
+apall std_t output="std_w2" format="multispec" line=500 nsum=50 \
+   interactive+ find+ recenter+ resize- edit+ trace+ fittrace+ extract+ extras+ \
+   lower=-20 upper=20 b_function="chebyshev" b_order=1 \
+   b_sample="-70:-50,50:70" b_naverage=-3 b_niterate=3 \
+   t_nsum=20 t_step=10 t_function="legendre" t_order=3 \
+   background="fit" weights="variance" clean+ readnoise=4.98 gain=0.95 nfind=1
+splot obj_w2
+```
+
+En el editor de aperturas del objeto, crea la apertura a mano con `n` en x ≈ 224, como en el paso 10.
+
+**Qué deberías ver.** Un espectro igual que `obj_w` del paso 13: las líneas del cielo (banda 3) en 5577 Å y en el Na D. Para calibrar en flujo estos espectros, en el paso 14 cambia `std_w` por `std_w2` y `obj_w` por `obj_w2` (y usa otros nombres de salida, por ejemplo `std2.dat`, `sens2` y `obj_fc2`).
+
+> **Nota:** la extracción óptima supone que el ruido de cada píxel es independiente. Tras `transform` no lo es del todo (cada píxel nuevo mezcla varios originales), así que los errores de la banda 4 salen algo optimistas. Es el precio de rectificar antes de extraer.
+
+---
+
 ## 14. Calibrar en flujo
 
 **Qué y por qué.** Pasamos de «cuentas» a unidades físicas (erg s⁻¹ cm⁻² Å⁻¹). Comparamos la estándar observada con su flujo conocido: el cociente es la **sensibilidad** del instrumento en cada λ, que luego aplicamos al objeto. También se corrige la **extinción atmosférica**, que depende de la masa de aire.
@@ -586,6 +686,8 @@ splot obj_fc
 | `apall`, cielo | `s` `s` / `z` / `t` | Nueva ventana / borrar una / borrar todas |
 | `identify` | `m` | Marcar una línea |
 | | `l` | Localizar el resto |
+| `fitcoords` | `x` / `y` | Elegir qué se dibuja en cada eje |
+| | `:xorder N` / `:yorder N` | Orden a lo largo de la rendija / de la dispersión |
 | `splot` | `)` / `(` | Banda siguiente / anterior |
 
 ## Apéndice B. Problemas frecuentes
